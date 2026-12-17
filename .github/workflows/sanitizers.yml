@@ -31,7 +31,7 @@ jobs:
   asan:
     runs-on: ubuntu-26.04
     container:
-      image: gcc:15
+      image: gcc:16
 
     strategy:
       fail-fast: false

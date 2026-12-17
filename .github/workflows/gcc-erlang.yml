@@ -34,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gcc: [15]
+        gcc: [16]
         build_type: [Debug]
         std: [23]
 
@@ -46,7 +46,7 @@ jobs:
     - name: Install Dependencies
       run: |
           sudo apt-get update
-          sudo apt-get install erlang-dev
+          sudo apt-get install -y g++-${{matrix.gcc}} erlang-dev
 
     - uses: actions/checkout@v7
 

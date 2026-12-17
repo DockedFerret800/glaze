@@ -74,16 +74,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gcc: [15]
         build_type: [Release]
         std: [23]
 
-    env:
-      CC: gcc-${{matrix.gcc}}
-      CXX: g++-${{matrix.gcc}}
-
     steps:
     - uses: actions/checkout@v7
+    - uses: ./.github/actions/install-gcc
 
     - name: Configure CMake
       run: |

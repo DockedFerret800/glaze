@@ -78,6 +78,7 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/install-gcc
 
       - name: Configure
         run: |
@@ -110,6 +111,7 @@ jobs:
     # and is covered by armv7.yml under QEMU.
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/install-gcc
 
       - name: Configure
         run: |
@@ -132,6 +134,7 @@ jobs:
     name: x86-64 AVX-512BW
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/install-gcc
 
       - name: Decide between native AVX-512 and Intel SDE
         id: mode
@@ -246,6 +249,7 @@ jobs:
     # 64 byte backend testable on hosts that cannot execute AVX-512 at all.
     steps:
       - uses: actions/checkout@v7
+      - uses: ./.github/actions/install-gcc
 
       - name: Build and run at each width
         run: |
@@ -260,7 +264,7 @@ jobs:
             #
             # Only the validator is pinned here: what the runner detects underneath the hook is not
             # this job's to promise.
-            g++ -std=c++23 -O2 -DGLZ_UTF8_GENERIC_WIDTH=$w -DGLZ_EXPECT_UTF8_VALIDATION=generic$w \
+            "$CXX" -std=c++23 -O2 -DGLZ_UTF8_GENERIC_WIDTH=$w -DGLZ_EXPECT_UTF8_VALIDATION=generic$w \
               -I include -I tests \
               tests/json_test/utf8_validation_test.cpp -o /tmp/utf8_generic_$w
             /tmp/utf8_generic_$w

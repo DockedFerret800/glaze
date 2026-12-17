@@ -34,7 +34,7 @@ jobs:
       strategy:
          fail-fast: false
          matrix:
-            gcc: [15]
+            gcc: [16]
             build_type: [Debug]
             std: [23]
 

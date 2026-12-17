@@ -28,10 +28,10 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
-  gcc15:
+  gcc16:
     runs-on: ubuntu-26.04
     container:
-      image: gcc:15
+      image: gcc:16
 
     strategy:
       fail-fast: false
