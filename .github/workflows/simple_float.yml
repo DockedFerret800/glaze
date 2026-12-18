@@ -70,6 +70,7 @@ jobs:
 
   gcc:
     runs-on: ubuntu-26.04
+    container: gcc:16.2
 
     strategy:
       fail-fast: false
@@ -79,15 +80,13 @@ jobs:
 
     steps:
     - uses: actions/checkout@v7
-    - uses: ./.github/actions/install-gcc
+    - uses: lukka/get-cmake@latest # no CMake 4.5 in the container
 
     - name: Configure CMake
       run: |
-        cmake -G Ninja -B ${{github.workspace}}/build \
+        cmake -G Ninja -B build \
           -DCMAKE_BUILD_TYPE=${{matrix.build_type}} \
           -DCMAKE_CXX_STANDARD=${{matrix.std}} \
-          -DCMAKE_C_COMPILER=${{env.CC}} \
-          -DCMAKE_CXX_COMPILER=${{env.CXX}} \
           -Dglaze_SIMPLE_FLOAT_TEST=ON
 
     - name: Build

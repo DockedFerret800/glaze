@@ -30,23 +30,26 @@ concurrency:
 jobs:
   build-s390x:
     runs-on: ubuntu-26.04
+    container: ubuntu:26.10
     name: GCC s390x (big-endian, cross-compiled)
 
     steps:
-    - uses: actions/checkout@v7
-
     - name: Install cross-compiler and QEMU
       run: |
-        sudo apt-get update
-        sudo apt-get install -y \
-          g++-16-s390x-linux-gnu \
+        apt-get update
+        apt-get install -y --no-install-recommends ca-certificates git unzip \
+          'g++-16-s390x-linux-gnu=16.2.*' \
           qemu-user \
+          libstdc++-16-dev \
           libstdc++-16-dev-s390x-cross
 
     - name: Verify cross-compiler
       run: |
         s390x-linux-gnu-g++-16 --version
         qemu-s390x --version
+
+    - uses: actions/checkout@v7
+    - uses: lukka/get-cmake@latest
 
     - name: Create CMake toolchain file
       run: |
@@ -61,6 +64,8 @@ jobs:
         set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
         set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
         set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+
+        set(CMAKE_CROSSCOMPILING_EMULATOR qemu-s390x;-L;/usr/s390x-linux-gnu)
 
         # Tell CMake we're cross-compiling, so it won't try to run test executables
         set(CMAKE_CROSSCOMPILING TRUE)
